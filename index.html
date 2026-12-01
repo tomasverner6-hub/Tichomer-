@@ -105,6 +105,50 @@ h1{font-size:46px;line-height:1.05;margin:0;text-align:center}
   .fig{height:80px}.stat{padding:8px 12px}.stat b{font-size:21px}.btns button{min-height:50px;flex-direction:row}
   .state{font-size:22px;padding:5px 14px 5px 12px}}
 
+/* hvězdná obloha: odměna za klid */
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.duo.solo{grid-template-columns:minmax(0,1fr)}
+.skycard{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;text-align:left;
+  min-height:0;line-height:1.2;padding:10px 14px 12px;background:#0a1020;border-color:#1c2740}
+.skycard canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skycard>span{position:relative}
+.sk2{font-size:14px;color:#c9d4ea;white-space:nowrap;margin-bottom:7px}
+.sk2 b{font-size:24px;color:#fff;font-variant-numeric:tabular-nums;margin-right:4px}
+.sbar{position:relative;display:block;width:100%;height:6px;border-radius:99px;background:rgba(160,185,255,.14);overflow:hidden}
+.sbar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#5d7bff,#e4ecff);transform:translateX(-100%);will-change:transform}
+.sbar.wait i{background:#f5a524}
+.skycard.done{animation:cardglow 2.6s ease}
+@keyframes cardglow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,0)}25%{box-shadow:0 0 0 3px rgba(255,214,120,.6),0 0 40px rgba(255,214,120,.3)}}
+#sky{position:fixed;inset:0;z-index:14;background:#03050b;color:#e9eefb;overflow:hidden}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.skyhead{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.skyhead b{font-size:20px;display:flex;align-items:center;gap:9px}
+.skyhead b svg{width:22px;height:22px;color:#ffd98a;fill:currentColor;stroke:none}
+.skyx{width:50px;padding:0;border-radius:50%;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.skyfoot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 32px;
+  padding:36px max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  background:linear-gradient(to bottom,rgba(3,5,11,0),rgba(3,5,11,.85) 50%)}
+.skycount{display:flex;align-items:flex-end;gap:12px;line-height:1.2}
+.skycount b{font-size:clamp(52px,11vw,88px);line-height:.85;font-variant-numeric:tabular-nums}
+.skycount span{color:#a9b6d3;font-size:16px}
+.skycount span b{all:unset;color:#e9eefb;font-weight:700;font-size:20px}
+.skynext{flex:1 1 260px;display:grid;gap:8px;max-width:560px}
+.skyrow{display:flex;justify-content:space-between;gap:10px;font-size:20px;font-weight:700}
+.skyrow span:last-child{color:#a9b6d3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skynext .sbar{height:10px}
+.skynext small{font-size:16px;color:#a9b6d3}
+#skyToast{position:absolute;left:16px;right:16px;top:42%;text-align:center;pointer-events:none;opacity:0;display:grid;gap:6px;transform:translateY(-50%)}
+#skyToast small{font-size:15px;color:#ffd98a;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+#skyToast strong{font-size:clamp(44px,12vw,104px);line-height:1;text-wrap:balance;text-shadow:0 0 34px rgba(140,170,255,.7),0 2px 4px rgba(0,0,0,.6)}
+#skyToast.show{animation:toast 5s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translateY(-40%)}12%,72%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(-56%)}}
+@keyframes toastrm{0%,100%{opacity:0}10%,75%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#skyToast.show{animation-name:toastrm}.skycard.done{animation:none}}
+@media (orientation:landscape) and (max-height:500px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.skycard{padding:6px 12px 9px}
+  .sk2 b{font-size:20px}.sk2{margin-bottom:5px}
+  .skyfoot{padding-top:20px}.skycount b{font-size:52px}}
+
 /* zhasnutý displej: vypadá vypnutý, ale měří dál */
 #black{position:fixed;inset:0;z-index:15;background:#000;display:flex;align-items:flex-end;justify-content:center;padding:0 24px max(40px,env(safe-area-inset-bottom));cursor:pointer}
 #black p{margin:0;color:#6b737c;font-size:15px;text-align:center;opacity:0}
@@ -186,6 +230,7 @@ input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;padding:
     <li><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>V nastavení nech změřit tvůj hlas při výkladu. Limit se nastaví kousek nad něj.</span></li>
     <li><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tlačítkem Zhasnout displej zčerná a telefon vypadá vypnutý. Měří ale dál.</span></li>
     <li><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Po 5 upozorněních za sebou se ukáže písemka.</span></li>
+    <li><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span>Za každou minutu klidu se na obloze rozsvítí hvězda. Z hvězd se skládají skutečná souhvězdí.</span></li>
   </ul>
   <div id="err" class="err hidden" role="alert"></div>
   <button id="go" class="primary">Spustit měření</button>
@@ -222,7 +267,14 @@ input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;padding:
       <small><span id="holdTxt">Pod limitem</span><span id="limTxt">Limit 70 dB</span></small>
       <div class="bar" id="barBox"><i id="holdBar"></i></div>
     </div>
-    <div class="card fig"><canvas id="cv"></canvas><span>Posledních 60 s</span></div>
+    <div class="duo" id="duo">
+      <div class="card fig"><canvas id="cv"></canvas><span>Posledních 60 s</span></div>
+      <button id="skyCard" class="card skycard" aria-label="Hvězdná obloha: otevřít přes celý displej">
+        <canvas id="skyMini"></canvas>
+        <span class="sk2" id="skTxt"><b id="skN">0</b><span id="skNL">hvězd</span></span>
+        <span class="sbar" id="skBarBox"><i id="skBar"></i></span>
+      </button>
+    </div>
     <div class="stats">
       <div class="card stat"><small id="sCountL">upozornění</small><b id="sCount">0</b></div>
       <div class="card stat"><small>nad limitem</small><b id="sLoud">0:00</b></div>
@@ -232,6 +284,23 @@ input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;padding:
       <button id="pause"><svg class="i" viewBox="0 0 24 24"><path id="pauseIco" d="M9 5v14M15 5v14"/></svg><span id="pauseL">Pozastavit</span></button>
       <button id="dim"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Zhasnout</span></button>
       <button id="openSet"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Nastavení</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="sky" class="hidden" role="dialog" aria-modal="true" aria-labelledby="skyH">
+  <canvas id="skyCv"></canvas>
+  <div class="skyhead" id="skyHead">
+    <b id="skyH"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Hvězdná obloha</b>
+    <button id="skyX" class="skyx" aria-label="Zavřít oblohu"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="skyToast" aria-live="polite"><small id="skyTK"></small><strong id="skyTN"></strong></div>
+  <div class="skyfoot" id="skyFoot">
+    <div class="skycount"><b id="skyN">0</b><span><b id="skyNL">hvězd</b><br><span id="skyCN">0 souhvězdí</span></span></div>
+    <div class="skynext">
+      <div class="skyrow"><span id="skyCur"></span><span id="skyCurN"></span></div>
+      <span class="sbar" id="skyBarBox"><i id="skyBar"></i></span>
+      <small id="skySt"></small>
     </div>
   </div>
 </div>
@@ -300,6 +369,14 @@ input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;padding:
       </div>
     </div>
     <div class="group">
+      <h4>Hvězdná obloha</h4>
+      <label class="check"><span>Sbírat hvězdy za klid<small class="note">Když je ve třídě pod limitem, postupně se rozsvěcuje další hvězda. Upozornění ji zhasne, ale už rozsvícené hvězdy zůstávají.</small></span><input id="fSky" type="checkbox"></label>
+      <div class="field">
+        <label for="fSkySec">Ticho na jednu hvězdu <output id="oSkySec"></output></label>
+        <input id="fSkySec" type="range" min="20" max="180" step="10">
+      </div>
+    </div>
+    <div class="group">
       <h4>Ostatní</h4>
       <div class="field">
         <label for="fCorr">Korekce měření <output id="oCorr"></output></label>
@@ -316,7 +393,7 @@ input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;padding:
 {
 const $=id=>document.getElementById(id);
 const KEY='tichomer-v2',OFFSET=100,MIN=30,MAX=100,RES_NOTE=$('resNote').textContent,STREAK_RESET=600000;
-const DEF={limit:70,hold:5,msg:'Moc hluku! Ztište se, prosím.',vib:true,snd:false,corr:0,exam:true,examN:5,examMsg:'Píšeme písemku.'};
+const DEF={limit:70,hold:5,msg:'Moc hluku! Ztište se, prosím.',vib:true,snd:false,corr:0,exam:true,examN:5,examMsg:'Píšeme písemku.',sky:true,skySec:60};
 const WARN=10; /* „Hlasitěji" začíná 10 dB pod limitem */
 const COL={'':'#34c77b',warn:'#f5a524',bad:'#ff453a'};
 const S={...DEF};
@@ -430,6 +507,7 @@ $('black').addEventListener('click',lightUp);
 function startAlarm(now){
   if(now-lastWarn>STREAK_RESET)streak=0;
   lastWarn=now;count++;loud=0;
+  skyFizzle(now);
   if(S.exam){streak++;if(streak>=S.examN){showExam();return}}
   alarmOn=true;alarmAt=now;quiet=0;
   $('aStep').textContent=S.exam?'Upozornění '+streak+' z '+S.examN:'';
@@ -487,6 +565,7 @@ function loop(t){
   const over=leq>=S.limit;
   if(over)loudTotal+=dt;
   if(streak&&!examOn&&t-lastWarn>STREAK_RESET)streak=0;
+  skyStep(t,dt,over);
   if(calib){calib.sum+=cur;calib.n++;if(t>=calib.end)finishCalib()}
   else if(t>=snooze&&!examOn){
     /* hluk musí trvat v kuse: jakmile klesne pod limit, odpočet se hned vynuluje */
@@ -500,7 +579,7 @@ function loop(t){
   }
   histAcc+=level;histN++;
   if(t-histT>=250){hist.push(histAcc/histN);histAcc=0;histN=0;histT=t;if(hist.length>HIST_MAX)hist.shift()}
-  if($('black').classList.contains('hidden'))frame(t);
+  if($('black').classList.contains('hidden')){if(skyOpen)drawSky(t);else frame(t)}
   if(t-uiT>=120){uiT=t;ui()}
 }
 
@@ -514,6 +593,7 @@ function frame(t){
   const p=alarmOn?100:loud/S.hold*100;
   if(Math.abs(p-shownBar)>0.05){shownBar=p;barEl.style.transform='translateX('+(p-100).toFixed(2)+'%)'}
   draw(t);
+  drawMini(t);
 }
 /* texty stačí ~8× za sekundu a mění se jen když je potřeba */
 function setText(id,v){const e=$(id);v=String(v);if(e.textContent!==v)e.textContent=v}
@@ -528,6 +608,7 @@ function ui(){
   setText('sCount',S.exam?streak+' / '+S.examN:count);
   setText('sCountL',S.exam?'do písemky':'upozornění');
   setText('sLoud',fmt(loudTotal));setText('sTime',fmt(runTime));
+  skyUi();
 }
 
 /* stupnice: ryska limitu, barevné zóny, dílky po 10 dB */
@@ -573,16 +654,256 @@ function sizeCanvas(){
 }
 const ro=new ResizeObserver(sizeCanvas);ro.observe(cv);
 
+/* ===== Hvězdná obloha: za klid se rozsvěcují hvězdy a skládají souhvězdí ===== */
+/* Tvary jsou spočítané ze skutečných souřadnic hvězd (rektascenze a deklinace promítnuté do roviny,
+   východ vlevo jako na mapě oblohy). Hvězda: [x, y, magnituda, barva], v pořadí rozsvěcení.
+   p = kde zhruba na obloze souhvězdí leží (aby sousedé zůstali sousedy). */
+const CONS=[
+{n:'Kasiopeja',p:[.34,.18],s:[[.5,.058,2.27],[.195,.308,2.24,'o'],[.013,-.019,2.15],[-.275,.006,2.68],[-.5,-.308,3.37]],l:[[0,1],[1,2],[2,3],[3,4]]},
+{n:'Velký vůz',p:[.86,.28],s:[[.426,-.24,1.79,'o'],[.5,-.034,2.37],[.226,.132,2.44],[.094,.007,3.31],[-.119,.041,1.77],[-.295,.055,2.23],[-.5,.24,1.86]],l:[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]},
+{n:'Lyra',p:[.12,.76],s:[[.322,-.384,.03],[.112,-.5,4.6],[.103,-.21,4.3],[-.177,-.108,4.3,'o'],[-.322,.5,3.25],[-.052,.406,3.5]],l:[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,2]]},
+{n:'Labuť',p:[.1,.3],s:[[-.134,-.211,1.25],[.002,.005,2.23,'y'],[.217,.216,3.9,'o'],[.471,.5,3.05,'y'],[.279,-.207,2.87],[.357,-.5,3.8],[-.211,.255,2.48,'y'],[-.471,.387,3.2,'y']],l:[[0,1],[1,2],[2,3],[1,4],[4,5],[1,6],[6,7]]},
+{n:'Orion',p:[.62,.86],s:[[-.257,-.371,.5,'r'],[.122,-.316,1.64],[-.004,-.5,3.4],[.036,.021,2.23],[-.018,.067,1.69],[-.075,.104,1.77],[.257,.425,.13,'b'],[-.164,.5,2.09,'b']],l:[[2,0],[2,1],[0,5],[1,3],[3,4],[4,5],[3,6],[5,7]]},
+{n:'Blíženci',p:[.38,.72],s:[[-.36,-.419,1.58],[-.5,-.22,1.14,'o'],[.234,-.047,3,'y'],[.5,.08,2.87,'r'],[-.209,.122,3.53],[-.01,.2,3.9,'y'],[.33,.419,1.92]],l:[[0,1],[0,2],[2,3],[1,4],[4,5],[5,6]]},
+{n:'Lev',p:[.88,.76],s:[[.339,.239,1.35,'b'],[.341,.078,3.5],[.238,-.023,2,'o'],[.261,-.143,3.4],[.441,-.239,3.9,'o'],[.5,-.168,2.98,'y'],[-.187,-.055,2.56],[-.5,.127,2.14],[-.199,.117,3.33]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,7],[7,8],[8,0],[6,8]]},
+{n:'Malý vůz',p:[.6,.14],s:[[-.057,-.5,1.98,'y'],[-.126,-.297,4.35],[-.153,-.051,4.2,'y'],[-.04,.188,4.3],[.153,.358,2.08,'o'],[.06,.5,3.05],[-.147,.289,4.95]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]}];
+const IDX=[],FIRST=[];
+CONS.forEach((c,ci)=>{FIRST.push(IDX.length);c.s.forEach((s,si)=>IDX.push([ci,si]));
+  const xs=c.s.map(s=>s[0]),ys=c.s.map(s=>s[1]);c.w=Math.max(...xs)-Math.min(...xs);c.h=Math.max(...ys)-Math.min(...ys)});
+const TOTAL=IDX.length,RM=matchMedia('(prefers-reduced-motion: reduce)');
+let stars=0,starP=0,skyWait=false,haze=0,calmT=0,fizzT=-1e9,fizzP=0,lastDone=-1,skyOpen=false,meteorAt=0;
+const litT=[],doneT=[],meteors=[];
+const pl=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
+
+/* barvy hvězd: [záře r,g,b, jádro] a předkreslená záře (drawImage je levnější než gradient pro každou hvězdu) */
+const TINT={'':[150,185,255,'#f3f7ff'],b:[125,165,255,'#e6efff'],y:[255,222,160,'#fff7e6'],o:[255,186,120,'#ffeedd'],r:[255,140,95,'#ffdcc6']};
+const SPR={};
+for(const k in TINT){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),[r,gg,b]=TINT[k],q='rgba('+r+','+gg+','+b+',',gr=x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,q+'.65)');gr.addColorStop(.2,q+'.24)');gr.addColorStop(.5,q+'.06)');gr.addColorStop(1,q+'0)');x.fillStyle=gr;x.fillRect(0,0,64,64);SPR[k]=c}
+
+/* logika: běží v hlavní smyčce, i když je displej zhasnutý */
+function skyStep(t,dt,over){
+  if(!S.sky){skyWait=false;return}
+  const calm=!over&&!alarmOn&&!examOn&&!calib;
+  skyWait=!calm;calmT=calm?calmT+dt:0;
+  haze+=((over?1:0)-haze)*(1-Math.exp(-dt/.7));
+  if(!calm)return;
+  starP+=dt/Math.max(1,S.skySec);
+  if(starP<1)return;
+  starP=0;litT[stars]=t;stars++;
+  if(stars<=TOTAL){const [ci,si]=IDX[stars-1];if(si===CONS[ci].s.length-1)consDone(ci,t)}
+}
+function skyFizzle(now){if(S.sky&&starP>.02){fizzT=now;fizzP=starP}starP=0}
+function consDone(ci,t){
+  doneT[ci]=t;lastDone=ci;
+  const c=$('skyCard');c.classList.remove('done');void c.offsetWidth;c.classList.add('done');
+  if(!skyOpen)return;
+  const last=ci===CONS.length-1;
+  $('skyTK').textContent=last?'Všech '+CONS.length+' souhvězdí':'Hotové souhvězdí';
+  $('skyTN').textContent=last?'Celá obloha svítí!':CONS[ci].n;
+  const e=$('skyToast');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');
+}
+function skyReset(){stars=0;starP=0;litT.length=0;doneT.length=0;fizzT=-1e9;lastDone=-1;meteors.length=0;skyUi();drawMini(performance.now());if(skyOpen)drawSky(performance.now())}
+const curCi=()=>stars<TOTAL?IDX[stars][0]:-1;
+/* karta ukazuje rozestavěné souhvězdí; právě dokončené ještě chvíli nechá svítit */
+const miniCi=t=>lastDone>=0&&t-doneT[lastDone]<3500||stars>=TOTAL?Math.max(0,lastDone):curCi();
+const doneCount=()=>CONS.reduce((a,c,ci)=>a+(stars>=FIRST[ci]+c.s.length),0);
+
+/* kreslení */
+function buildBg(W,H,dpr,full){
+  const c=document.createElement('canvas');c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+  const x=c.getContext('2d');x.scale(dpr,dpr);
+  let gr=x.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0,full?'#02040a':'#0b1226');gr.addColorStop(.7,full?'#071029':'#0a1020');gr.addColorStop(1,full?'#0f1b40':'#0c1430');
+  x.fillStyle=gr;x.fillRect(0,0,W,H);
+  let seed=full?7:11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  /* Mléčná dráha: měkký pás a v něm hustší prach */
+  const ang=Math.atan2(H,W)*(full?-.9:-.25),cx=W*.52,cy=H*.48,len=Math.hypot(W,H),bw=Math.min(W,H)*(full?.16:.35);
+  x.save();x.translate(cx,cy);x.rotate(ang);x.scale(1,bw/len*2.2);
+  gr=x.createRadialGradient(0,0,0,0,0,len*.55);gr.addColorStop(0,'rgba(150,165,230,.11)');gr.addColorStop(1,'rgba(150,165,230,0)');
+  x.fillStyle=gr;x.beginPath();x.arc(0,0,len*.55,0,6.283);x.fill();x.restore();
+  const dot=(px,py,r,a)=>{x.globalAlpha=a;x.beginPath();x.arc(px,py,r,0,6.283);x.fill()};
+  x.fillStyle='#dde6ff';
+  const n=Math.round(W*H/(full?1700:900));
+  for(let i=0;i<n;i++)dot(rnd()*W,rnd()*H,.3+rnd()**3*1.1,.1+rnd()*.5);
+  for(let i=0;i<n*.9;i++){const u=(rnd()-.5)*len,v=(rnd()+rnd()+rnd()-1.5)*bw*.55;
+    dot(cx+u*Math.cos(ang)-v*Math.sin(ang),cy+u*Math.sin(ang)+v*Math.cos(ang),.25+rnd()**4*.8,.08+rnd()*.3)}
+  x.globalAlpha=1;
+  if(full){/* kopce na obzoru */
+    [['#070b19',.11,0],['#04060e',.075,2]].forEach(([col,h,ph])=>{
+      x.fillStyle=col;x.beginPath();x.moveTo(0,H);
+      for(let px=0;px<=W+8;px+=8){const f=px/W;x.lineTo(px,H-H*h*(.62+.22*Math.sin(f*5.3+ph)+.16*Math.sin(f*13.1+ph*2)))}
+      x.lineTo(W,H);x.fill()});
+  }
+  return c;
+}
+function starDraw(g,x,y,r,col,k,t,a){
+  const born=litT[k]===undefined?1e9:t-litT[k],f=born<1400?1-born/1400:0,rm=RM.matches;
+  const tw=rm?1:.86+.14*Math.sin(t/(600+k*53%700)+k),A=a*tw,s=r*(1+(rm?0:1.3*f*f*f)),G=s*9;
+  g.globalAlpha=Math.min(1,A*(1+f));g.drawImage(SPR[col||''],x-G/2,y-G/2,G,G);
+  if(f>0&&!rm){/* zrod: rozbíhající se kruh a jiskra */
+    const e=1-f;g.lineWidth=1.2;g.strokeStyle=TINT[col||''][3];
+    g.globalAlpha=f*f*.8;g.beginPath();g.arc(x,y,r*(2+13*e),0,6.283);g.stroke();
+    const L=r*(2+6*f);g.globalAlpha=f;g.beginPath();g.moveTo(x-L,y);g.lineTo(x+L,y);g.moveTo(x,y-L);g.lineTo(x,y+L);g.stroke();
+  }
+  g.globalAlpha=Math.min(1,A+.15);g.fillStyle=TINT[col||''][3];g.beginPath();g.arc(x,y,s,0,6.283);g.fill();g.globalAlpha=1;
+}
+const starR=(L,s)=>L.b*Math.max(.55,1.9-s[2]*.3);
+function drawCons(g,ci,L,t,full){
+  const c=CONS[ci],o=FIRST[ci],n=c.s.length,lit=Math.max(0,Math.min(n,stars-o)),dim=1-.45*haze;
+  const P=c.s.map(s=>[L.x+s[0]*L.k,L.y+s[1]*L.k]),R=c.s.map(s=>starR(L,s));
+  const boost=doneT[ci]!==undefined?Math.max(0,1-(t-doneT[ci])/3000):0;
+  /* čáry rostou od dřív rozsvícené hvězdy k té nové */
+  g.lineCap='round';g.lineWidth=Math.max(1,L.b*.5);
+  for(let [a,b] of c.l){
+    if(a>=lit||b>=lit)continue;
+    if((litT[o+a]||0)>(litT[o+b]||0))[a,b]=[b,a];
+    const f=Math.min(1,(t-(litT[o+b]||0))/900),dx=P[b][0]-P[a][0],dy=P[b][1]-P[a][1],d=Math.hypot(dx,dy),ga=R[a]*2+3,gb=R[b]*2+3;
+    if(d<=ga+gb)continue;
+    const ux=dx/d,uy=dy/d,e=RM.matches?1:1-(1-f)**3,x0=P[a][0]+ux*ga,y0=P[a][1]+uy*ga,len=(d-ga-gb)*e;
+    g.strokeStyle='rgba(150,180,255,'+((.3+.55*boost)*(RM.matches?1:f)*dim).toFixed(3)+')';
+    g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+ux*len,y0+uy*len);g.stroke();
+  }
+  /* kde budou další hvězdy rozestavěného souhvězdí */
+  if(lit<n){g.fillStyle='#a9bbe6';g.globalAlpha=.42*dim;
+    for(let i=lit+1;i<n;i++){g.beginPath();g.arc(P[i][0],P[i][1],Math.max(1.4,R[i]*.5),0,6.283);g.fill()}g.globalAlpha=1}
+  for(let i=0;i<lit;i++)starDraw(g,P[i][0],P[i][1],R[i],c.s[i][3],o+i,t,dim);
+  if(lit<n&&stars===o+lit)formingDraw(g,P[lit][0],P[lit][1],R[lit],c.s[lit][3],t,full);
+  if(full&&L.fs){
+    const a=lit===n?Math.min(1,(t-(doneT[ci]||0))/1500)*.65:.3;
+    g.globalAlpha=a*dim;g.fillStyle='#c4d2f2';g.font='700 '+L.fs+'px "Atkinson Hyperlegible",system-ui,sans-serif';
+    g.textAlign='center';g.textBaseline='top';if('letterSpacing' in g)g.letterSpacing=(L.fs*.14).toFixed(1)+'px';
+    g.fillText(c.n.toUpperCase(),L.x,L.y+c.h/2*L.k+L.fs*.9);
+    if('letterSpacing' in g)g.letterSpacing='0px';g.globalAlpha=1;
+  }
+}
+/* hvězda, která se právě rozsvěcuje: kroužek ukazuje, kolik ticha jí ještě chybí */
+function formingDraw(g,x,y,r,col,t,full){
+  const rr=Math.max(full?9:7,r*2.4+4),fz=t-fizzT,top=-Math.PI/2;
+  g.lineWidth=full?2:1.6;g.lineCap='round';
+  g.strokeStyle='rgba(170,195,255,.18)';g.beginPath();g.arc(x,y,rr,0,6.283);g.stroke();
+  if(fz<1000){const a=1-fz/1000,G=r*9*fizzP*a;
+    g.strokeStyle='rgba(255,95,80,'+a.toFixed(3)+')';g.beginPath();g.arc(x,y,rr,top,top+6.283*fizzP*a);g.stroke();
+    g.globalAlpha=a;g.drawImage(SPR.r,x-G/2,y-G/2,G,G);g.globalAlpha=1}
+  if(starP<=0)return;
+  const p=starP,G=r*9*(.3+.7*p);
+  g.globalAlpha=Math.min(1,p*1.1)*(1-.45*haze);g.drawImage(SPR[col||''],x-G/2,y-G/2,G,G);
+  g.globalAlpha=p*p;g.fillStyle=TINT[col||''][3];g.beginPath();g.arc(x,y,r*p,0,6.283);g.fill();g.globalAlpha=1;
+  g.strokeStyle=skyWait?'rgba(245,165,36,.9)':'rgba(210,224,255,.85)';g.beginPath();g.arc(x,y,rr,top,top+6.283*p);g.stroke();
+}
+/* hvězdy navíc, když je celá obloha hotová */
+function bonusPos(k){const h=v=>{v=Math.sin(v)*43758.5453;return v-Math.floor(v)};return[skyRect.x+h(k*12.99+1.7)*skyRect.w,skyRect.y+h(k*78.23+4.1)*skyRect.h]}
+function meteorsDraw(g,t){
+  if(!RM.matches&&calmT>20&&t>meteorAt){
+    if(meteorAt)meteors.push({x:SW*(.25+Math.random()*.75),y:SH*Math.random()*.35,a:2.55+Math.random()*.35,v:SW*.9+400,d:700+Math.random()*400,t0:t});
+    meteorAt=t+(35+Math.random()*80)*1000;
+  }
+  for(let i=meteors.length-1;i>=0;i--){
+    const m=meteors[i],a=(t-m.t0)/m.d;if(a>=1){meteors.splice(i,1);continue}
+    const hx=m.x+Math.cos(m.a)*m.v*a*m.d/1000,hy=m.y+Math.sin(m.a)*m.v*a*m.d/1000,tl=Math.min(160,m.v*a*m.d/1000),
+      tx=hx-Math.cos(m.a)*tl,ty=hy-Math.sin(m.a)*tl,gr=g.createLinearGradient(hx,hy,tx,ty);
+    gr.addColorStop(0,'rgba(240,245,255,'+(Math.sin(Math.PI*a)*.9).toFixed(3)+')');gr.addColorStop(1,'rgba(240,245,255,0)');
+    g.strokeStyle=gr;g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(hx,hy);g.lineTo(tx,ty);g.stroke();
+  }
+}
+
+/* celá obloha přes displej */
+const skyCv=$('skyCv'),sg=skyCv.getContext('2d');
+let SW=0,SH=0,sdpr=1,skyBg=null,skyL=null,skyRect=null;
+function layoutSky(R){
+  const N=CONS.length;let B=null;
+  for(let c=1;c<=N;c++){const r=Math.ceil(N/c),w=R.w/c,h=R.h/r,m=Math.min(w,h);if(!B||m>B.m+.5)B={c,r,w,h,m}}
+  const cells=[];for(let i=0;i<B.r;i++)for(let j=0;j<B.c;j++)cells.push([R.x+(j+.5)*B.w,R.y+(i+.5)*B.h,0]);
+  const lab=Math.min(26,B.h*.18),cl=v=>Math.max(-.08,Math.min(.08,v));
+  return CONS.map(c=>{
+    const px=R.x+c.p[0]*R.w,py=R.y+c.p[1]*R.h;let q=null,bd=Infinity;
+    for(const e of cells)if(!e[2]){const d=(e[0]-px)**2+(e[1]-py)**2;if(d<bd){bd=d;q=e}}
+    q[2]=1;
+    return{x:q[0]+cl((px-q[0])/B.w*.5)*B.w,y:q[1]-lab*.5+cl((py-q[1])/B.h*.5)*B.h,k:Math.min(B.w*.74/c.w,(B.h-lab)*.74/c.h),
+      b:Math.max(1.2,Math.min(3.6,B.m/70)),fs:Math.round(Math.max(10,Math.min(14,B.m/14)))};
+  });
+}
+function sizeSky(){
+  SW=skyCv.clientWidth;SH=skyCv.clientHeight;if(!SW||!SH)return;
+  sdpr=Math.min(2,window.devicePixelRatio||1);skyCv.width=Math.round(SW*sdpr);skyCv.height=Math.round(SH*sdpr);
+  const top=$('skyHead').offsetHeight+12,bot=$('skyFoot').offsetHeight-18;
+  skyRect={x:14,y:top,w:SW-28,h:Math.max(80,SH-top-bot)};
+  skyBg=buildBg(SW,SH,sdpr,true);skyL=layoutSky(skyRect);drawSky(performance.now());
+}
+function drawSky(t){
+  if(!skyBg)return;
+  const g=sg;g.setTransform(1,0,0,1,0,0);g.drawImage(skyBg,0,0);g.setTransform(sdpr,0,0,sdpr,0,0);
+  meteorsDraw(g,t);
+  const cur=curCi(),last=cur<0?CONS.length-1:cur;
+  for(let ci=0;ci<=last;ci++)drawCons(g,ci,skyL[ci],t,true);
+  for(let k=TOTAL;k<=stars;k++){const p=bonusPos(k),r=skyL[0].b*1.1;if(k<stars)starDraw(g,p[0],p[1],r,'y',k,t,1-.45*haze);else formingDraw(g,p[0],p[1],r,'y',t,true)}
+  if(haze>.01){/* hluk = světelné znečištění: obloha zbledne a hvězdy se ztrácejí */
+    const gr=g.createLinearGradient(0,SH,0,0);
+    gr.addColorStop(0,'rgba(255,120,70,'+(.3*haze).toFixed(3)+')');gr.addColorStop(.6,'rgba(170,85,95,'+(.13*haze).toFixed(3)+')');gr.addColorStop(1,'rgba(90,60,95,'+(.07*haze).toFixed(3)+')');
+    g.fillStyle=gr;g.fillRect(0,0,SW,SH);
+  }
+  $('skyBar').style.transform='translateX('+(starP*100-100).toFixed(2)+'%)';
+}
+new ResizeObserver(sizeSky).observe(skyCv);
+new ResizeObserver(sizeSky).observe($('skyFoot'));
+
+/* malá obloha na kartě v hlavním zobrazení */
+const miniCv=$('skyMini'),mg=miniCv.getContext('2d');
+let MW=0,MH=0,mdpr=1,miniBg=null,MT=0;
+function sizeMini(){
+  MW=miniCv.clientWidth;MH=miniCv.clientHeight;if(!MW||!MH)return;
+  mdpr=window.devicePixelRatio||1;miniCv.width=Math.round(MW*mdpr);miniCv.height=Math.round(MH*mdpr);MT=$('skTxt').offsetTop;
+  miniBg=buildBg(MW,MH,mdpr,false);drawMini(performance.now());
+}
+function drawMini(t){
+  if(!miniBg||!S.sky)return;
+  const g=mg;g.setTransform(1,0,0,1,0,0);g.drawImage(miniBg,0,0);g.setTransform(mdpr,0,0,mdpr,0,0);
+  const ci=miniCi(t),c=CONS[ci],bw=MW-24,bh=Math.max(20,MT-12),k=Math.min(bw*.86/c.w,bh*.84/c.h);
+  drawCons(g,ci,{x:MW/2,y:8+bh/2,k,b:Math.max(1.1,Math.min(2.4,k/36))},t,false);
+  $('skBar').style.transform='translateX('+(starP*100-100).toFixed(2)+'%)';
+}
+new ResizeObserver(sizeMini).observe(miniCv);
+
+function skyStatus(now){
+  if(!running)return'Pozastaveno';
+  if(now-fizzT<4000)return'Hvězda zhasla. Rozsvěcuje se znovu od začátku.';
+  if(skyWait)return'Hvězda čeká, až bude ticho';
+  return'Další hvězda za '+fmt(Math.ceil((1-starP)*Math.max(1,S.skySec)));
+}
+function skyUi(){
+  $('skyCard').classList.toggle('hidden',!S.sky);$('duo').classList.toggle('solo',!S.sky);
+  if(!S.sky)return;
+  const now=performance.now(),ci=curCi(),all=ci<0,nl=pl(stars,'hvězda','hvězdy','hvězd');
+  setText('skN',stars);setText('skNL',nl);setText('skyN',stars);setText('skyNL',nl);
+  setText('skyCN',doneCount()+' souhvězdí');
+  setText('skyCur',all?'Bonusové hvězdy':CONS[ci].n);
+  setText('skyCurN',all?'':Math.max(0,stars-FIRST[ci])+' / '+CONS[ci].s.length);
+  setText('skySt',skyStatus(now));
+  $('skBarBox').classList.toggle('wait',skyWait);$('skyBarBox').classList.toggle('wait',skyWait);
+}
+function openSky(){
+  if(!S.sky)return;
+  skyOpen=true;$('sky').classList.remove('hidden');skyUi();sizeSky();$('skyX').focus();
+}
+function closeSky(){
+  skyOpen=false;$('sky').classList.add('hidden');$('skyToast').classList.remove('show');
+}
+$('skyCard').addEventListener('click',openSky);
+$('skyX').addEventListener('click',closeSky);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&skyOpen)closeSky()});
+
 function fill(){
   $('fLimit').value=S.limit;$('fHold').value=S.hold;$('fMsg').value=S.msg;
   $('fVib').checked=S.vib;$('fSnd').checked=S.snd;$('fCorr').value=S.corr;
   $('fExam').checked=S.exam;$('fExamN').value=S.examN;$('fExamMsg').value=S.examMsg;
+  $('fSky').checked=S.sky;$('fSkySec').value=S.skySec;
   out();
 }
 function out(){
   $('oLimit').textContent=S.limit+' dB';$('oHold').textContent=S.hold+' s';$('oExamN').textContent=S.examN+'×';
   $('fExamN').disabled=$('fExamMsg').disabled=!S.exam;
   $('oCorr').textContent=(S.corr>0?'+':'')+S.corr+' dB';
+  $('oSkySec').textContent=S.skySec<60?S.skySec+' s':S.skySec%60?fmt(S.skySec)+' min':S.skySec/60+' min';$('fSkySec').disabled=!S.sky;
   $('barBox').style.setProperty('--segs',S.hold);
   tick();draw();
 }
@@ -595,6 +916,8 @@ $('fSnd').addEventListener('change',e=>{S.snd=e.target.checked;save();if(S.snd&&
 $('fExam').addEventListener('change',e=>{S.exam=e.target.checked;streak=0;out();ui();save()});
 $('fExamN').addEventListener('input',e=>{S.examN=+e.target.value;out();ui();save()});
 $('fExamMsg').addEventListener('input',e=>{S.examMsg=e.target.value;save()});
+$('fSky').addEventListener('change',e=>{S.sky=e.target.checked;starP=0;haze=0;out();skyUi();save()});
+$('fSkySec').addEventListener('input',e=>{S.skySec=+e.target.value;out();skyUi();save()});
 
 $('calBtn').addEventListener('click',()=>{
   if(!running){$('calTxt').textContent='Nejdřív spusť měření.';return}
@@ -623,9 +946,9 @@ $('go').addEventListener('click',async()=>{
   b.disabled=false;b.textContent='Spustit měření';
 });
 $('resBtn').addEventListener('click',()=>start());
-$('resetBtn').addEventListener('click',()=>{count=0;streak=0;loudTotal=0;runTime=0;hist.length=0;ui();draw()});
+$('resetBtn').addEventListener('click',()=>{count=0;streak=0;loudTotal=0;runTime=0;hist.length=0;skyReset();ui();draw()});
 
-fill();
+fill();skyUi();
 requestAnimationFrame(loop);
 }
 </script>
